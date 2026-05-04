@@ -2,9 +2,7 @@
 
 Minimal repository scaffold for the phone assistant backend.
 
-## End goal
-
-The goal of this repository is to grow into a production-style backend for a voice assistant that can handle routine appointment flows such as booking, rescheduling, cancellation, and human handoff.
+The goal of this project is to eventually grow it into a production-style backend for a voice assistant that can handle routine appointment flows such as booking, rescheduling, cancellation, etc.
 
 ## What is in the repo right now
 
@@ -23,7 +21,3 @@ make install
 make hooks-install
 make hooks-run
 ```
-
-## Notes
-
-This is still the repo setup stage. Application code, tests, CI, and Docker will be added in later steps.

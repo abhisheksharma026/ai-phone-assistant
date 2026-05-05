@@ -6,6 +6,7 @@ requires-python = ">=3.13"
 dependencies = [
     "pydantic>=2.12.0",
     "pydantic-settings>=2.11.0",
+    "structlog>=25.4.0",
 ]
 
 [build-system]
@@ -18,4 +19,18 @@ packages = ["src/phone_assistant"]
 [dependency-groups]
 dev = [
     "pre-commit>=4.6.0",
+    "pytest>=8.4.2",
+    "pytest-cov>=7.0.0",
 ]
+
+[tool.pytest.ini_options]
+addopts = "--cov=src/phone_assistant --cov-report=term-missing"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/phone_assistant"]
+
+[tool.coverage.report]
+show_missing = true

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Final, TypeAlias
@@ -65,8 +66,12 @@ class Telemetry:
         self.meter_provider.force_flush()
 
     def shutdown(self) -> None:
-        self.tracer_provider.shutdown()
-        self.meter_provider.shutdown()
+        _logger = logging.getLogger(__name__)
+        for provider in (self.tracer_provider, self.meter_provider):
+            try:
+                provider.shutdown()
+            except Exception:
+                _logger.exception("Error shutting down %s", type(provider).__name__)
 
 
 def create_resource(
@@ -91,6 +96,7 @@ def create_resource(
 def create_tracer_provider(
     settings: Settings,
     *,
+    resource: Resource | None = None,
     service_name: str | None = None,
     span_exporter: SpanExporter | None = None,
     span_processor_factory: SpanProcessorFactory = BatchSpanProcessor,
@@ -102,7 +108,7 @@ def create_tracer_provider(
         insecure=_is_insecure_endpoint(str(settings.otel_endpoint)),
     )
     provider = TracerProvider(
-        resource=create_resource(settings, service_name=service_name),
+        resource=resource or create_resource(settings, service_name=service_name),
         sampler=ParentBased(TraceIdRatioBased(settings.otel_trace_sample_ratio)),
     )
     provider.add_span_processor(span_processor_factory(exporter))
@@ -112,6 +118,7 @@ def create_tracer_provider(
 def create_meter_provider(
     settings: Settings,
     *,
+    resource: Resource | None = None,
     service_name: str | None = None,
     metric_reader: MetricReader | None = None,
 ) -> MeterProvider:
@@ -126,7 +133,7 @@ def create_meter_provider(
     )
     return MeterProvider(
         metric_readers=[reader],
-        resource=create_resource(settings, service_name=service_name),
+        resource=resource or create_resource(settings, service_name=service_name),
     )
 
 
@@ -151,15 +158,17 @@ def setup_telemetry(
 ) -> Telemetry:
     """Create the minimal tracer and metric surface the app will use."""
 
+    resource = create_resource(settings, service_name=service_name)
+
     tracer_provider = create_tracer_provider(
         settings,
-        service_name=service_name,
+        resource=resource,
         span_exporter=span_exporter,
         span_processor_factory=span_processor_factory,
     )
     meter_provider = create_meter_provider(
         settings,
-        service_name=service_name,
+        resource=resource,
         metric_reader=metric_reader,
     )
 

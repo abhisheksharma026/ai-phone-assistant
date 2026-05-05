@@ -15,11 +15,6 @@ from phone_assistant.observability.telemetry import (
 )
 
 
-@pytest.fixture
-def demo_settings() -> Settings:
-    return Settings(_env_file=None, gemini_api_key="test-gemini-api-key")
-
-
 def test_create_resource_includes_service_metadata(demo_settings: Settings) -> None:
     resource = create_resource(demo_settings)
 

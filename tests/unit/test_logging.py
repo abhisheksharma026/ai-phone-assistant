@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Generator
 
 import pytest
 
@@ -15,12 +16,7 @@ from phone_assistant.observability import (
 
 
 @pytest.fixture
-def demo_settings() -> Settings:
-    return Settings(_env_file=None, gemini_api_key="test-gemini-api-key")
-
-
-@pytest.fixture
-def configured_logging(demo_settings: Settings) -> None:
+def configured_logging(demo_settings: Settings) -> Generator[None]:
     clear_call_context()
     configure_logging(demo_settings)
     yield

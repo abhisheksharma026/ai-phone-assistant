@@ -12,6 +12,9 @@ def test_settings_load_demo_defaults() -> None:
     assert settings.llm_provider is LLMProvider.GEMINI_DEV
     assert settings.llm_router_model == "gemini-2.5-flash"
     assert settings.llm_reasoner_model == "gemini-2.5-pro"
+    assert settings.otel_service_name == "phone-assistant"
+    assert settings.otel_trace_sample_ratio == 1.0
+    assert settings.otel_metrics_export_interval_ms == 5000
     assert settings.stt_model == "gemini-2.5-flash"
     assert settings.tts_model == "gemini-2.5-flash-preview-tts"
     assert settings.supported_languages == ("de-DE", "fr-FR", "en-US")

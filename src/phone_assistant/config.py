@@ -43,6 +43,9 @@ class Settings(BaseSettings):
     environment: Environment = Environment.DEV
     log_level: LogLevel = LogLevel.INFO
     otel_endpoint: AnyHttpUrl = "http://localhost:4317"
+    otel_service_name: str = "phone-assistant"
+    otel_trace_sample_ratio: float = Field(default=1.0, ge=0.0, le=1.0)
+    otel_metrics_export_interval_ms: int = Field(default=5000, gt=0)
 
     voice_mode: VoiceMode = VoiceMode.CASCADE
     default_language: str = "de-DE"
@@ -77,6 +80,7 @@ class Settings(BaseSettings):
         "llm_router_model",
         "llm_reasoner_model",
         "live_model",
+        "otel_service_name",
         "stt_model",
         "tts_model",
         "vertex_location",

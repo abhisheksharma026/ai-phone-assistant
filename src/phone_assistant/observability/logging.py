@@ -10,7 +10,7 @@ _PII_PATTERNS = (
     (re.compile(r"\b\d{2}[./-]\d{2}[./-]\d{2,4}\b"), "<DOB>"),
     (re.compile(r"\b[A-Z]{1,2}\d{8,12}\b"), "<INSURANCE_ID>"),
     (re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b"), "<EMAIL>"),
-    (re.compile(r"\b\+?\d[\d\s().-]{7,}\b"), "<PHONE>"),
+    (re.compile(r"\+\d[\d\s().-]{7,}\d\b"), "<PHONE>"),
 )
 
 

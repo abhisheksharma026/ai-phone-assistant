@@ -1,5 +1,6 @@
 from __future__ import annotations
 from enum import StrEnum
+from functools import lru_cache
 from typing import Annotated, Self
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic.networks import AnyHttpUrl, PostgresDsn, RedisDsn
@@ -131,7 +132,11 @@ class Settings(BaseSettings):
         return self
 
 
-settings = Settings()
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return the cached Settings instance, constructing on first call."""
+    return Settings()
+
 
 __all__ = [
     "Environment",
@@ -139,5 +144,5 @@ __all__ = [
     "LogLevel",
     "Settings",
     "VoiceMode",
-    "settings",
+    "get_settings",
 ]
